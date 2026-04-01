@@ -1,16 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>墨言小筑 | 个人博客</title>
-    <!-- 使用简洁的字体系统 -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
-        rel="stylesheet">
-    <!-- Font Awesome 6 (免费图标库) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>卢金华 | 个人博客</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
@@ -27,7 +21,6 @@
             scroll-behavior: smooth;
         }
 
-        /* 容器与间距 */
         .container {
             max-width: 720px;
             margin: 0 auto;
@@ -37,11 +30,10 @@
         /* 头部区域 */
         .hero {
             text-align: center;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
             padding: 1.2rem 0 0.8rem;
             border-bottom: 1px solid #e2e8f0;
         }
-
         .avatar {
             width: 96px;
             height: 96px;
@@ -51,155 +43,135 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto 1rem;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
         }
-
         .avatar i {
             font-size: 3.5rem;
             color: white;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
         }
-
         .hero h1 {
             font-size: 1.8rem;
             font-weight: 700;
-            letter-spacing: -0.3px;
             background: linear-gradient(135deg, #1e293b, #3b82f6);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
         }
-
         .hero .bio {
             color: #475569;
             font-size: 0.95rem;
             margin-top: 0.5rem;
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
         }
-
         .social-links {
             display: flex;
             justify-content: center;
             gap: 1.2rem;
             margin-top: 1rem;
-            flex-wrap: wrap;
         }
-
         .social-links a {
             color: #5b6e8c;
             font-size: 1.3rem;
-            transition: all 0.2s ease;
-            display: inline-flex;
+            transition: all 0.2s;
         }
-
         .social-links a:hover {
             color: #3b82f6;
             transform: translateY(-2px);
         }
 
-        /* 导航标签分类 */
+        /* 导航栏 */
         .nav-tabs {
             display: flex;
+            flex-wrap: wrap;
             gap: 0.5rem;
             background: white;
             padding: 0.5rem;
             border-radius: 60px;
             margin: 1.5rem 0 1.8rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
             border: 1px solid #eef2f6;
         }
-
-        .tab-btn {
+        .nav-btn {
             flex: 1;
             text-align: center;
             background: transparent;
             border: none;
             padding: 0.6rem 0;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             border-radius: 40px;
             cursor: pointer;
             transition: all 0.2s;
             color: #475569;
             font-family: inherit;
+            min-width: 70px;
         }
-
-        .tab-btn i {
+        .nav-btn i {
             margin-right: 6px;
-            font-size: 0.85rem;
         }
-
-        .tab-btn.active {
+        .nav-btn.active {
             background: #3b82f6;
             color: white;
-            box-shadow: 0 4px 8px rgba(59, 130, 246, 0.2);
+            box-shadow: 0 4px 8px rgba(59,130,246,0.2);
         }
-
-        .tab-btn:not(.active):hover {
+        .nav-btn:not(.active):hover {
             background: #eef2ff;
             color: #1e40af;
         }
 
-        /* 文章卡片样式 */
+        /* 页面容器 */
+        .page {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+        .page.active-page {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* 文章卡片 */
         .posts-grid {
             display: flex;
             flex-direction: column;
             gap: 1.5rem;
         }
-
         .post-card {
             background: white;
             border-radius: 1.5rem;
-            padding: 1.2rem 1.2rem 1.5rem;
-            box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.03), 0 12px 16px -4px rgba(0, 0, 0, 0.05);
-            transition: all 0.25s;
+            padding: 1.2rem;
+            box-shadow: 0 4px 6px -2px rgba(0,0,0,0.03), 0 12px 16px -4px rgba(0,0,0,0.05);
             border: 1px solid #eef2ff;
+            transition: transform 0.2s;
         }
-
         .post-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
-            border-color: #cbd5e1;
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
         }
-
         .post-category {
             display: inline-block;
             font-size: 0.7rem;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
             padding: 0.2rem 0.7rem;
             border-radius: 30px;
             background: #eef2ff;
             color: #2563eb;
             margin-bottom: 0.7rem;
         }
-
         .post-title {
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 700;
-            line-height: 1.3;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.5rem;
             color: #0f172a;
         }
-
         .post-meta {
             display: flex;
             gap: 1rem;
             font-size: 0.75rem;
             color: #6c7a91;
             margin-bottom: 0.8rem;
-            align-items: center;
-            flex-wrap: wrap;
         }
-
-        .post-meta i {
-            margin-right: 4px;
-            font-size: 0.7rem;
-        }
-
         .post-excerpt {
             color: #334155;
             font-size: 0.9rem;
@@ -210,7 +182,6 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
-
         .read-more {
             color: #3b82f6;
             font-weight: 600;
@@ -219,119 +190,210 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: gap 0.2s;
+            cursor: pointer;
         }
-
-        .read-more i {
-            font-size: 0.7rem;
-        }
-
         .read-more:hover {
             gap: 10px;
-            color: #1e40af;
         }
 
-        /* 关于我页面内容 */
+        /* 关于页面 */
         .about-content {
             background: white;
             border-radius: 1.5rem;
             padding: 1.8rem;
             border: 1px solid #eef2ff;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
         }
-
         .about-content h3 {
             font-size: 1.4rem;
             margin-bottom: 1rem;
-            font-weight: 600;
             display: flex;
             align-items: center;
             gap: 8px;
         }
-
-        .about-content p {
-            margin-bottom: 1rem;
-            color: #334155;
-            line-height: 1.6;
-        }
-
         .skill-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
-            margin: 1.2rem 0 1rem;
+            margin: 1.2rem 0;
         }
-
         .skill-tags span {
             background: #f1f5f9;
             padding: 0.3rem 0.9rem;
             border-radius: 30px;
             font-size: 0.8rem;
             font-weight: 500;
-            color: #1e293b;
+            cursor: pointer;
         }
-
         .quote {
             margin-top: 1.5rem;
-            padding: 1rem 1.2rem;
+            padding: 1rem;
             background: #f8fafc;
             border-left: 4px solid #3b82f6;
             border-radius: 1rem;
             font-style: italic;
-            color: #475569;
         }
 
-        /* 归档页面简约样式 */
+        /* 归档列表 */
         .archive-list {
             background: white;
             border-radius: 1.5rem;
             padding: 1rem 0;
             border: 1px solid #eef2ff;
         }
-
         .archive-year {
             padding: 1rem 1.5rem 0.5rem;
             font-weight: 700;
             font-size: 1.1rem;
-            color: #0f172a;
             border-bottom: 1px solid #eef2ff;
-            margin-bottom: 0.5rem;
         }
-
         .archive-item {
             display: flex;
             align-items: baseline;
             gap: 0.8rem;
             padding: 0.8rem 1.5rem;
             border-bottom: 1px solid #f1f5f9;
-            transition: background 0.1s;
         }
-
-        .archive-item:hover {
-            background: #fafcff;
-        }
-
         .archive-date {
             font-size: 0.75rem;
-            font-weight: 500;
             color: #5b6e8c;
             min-width: 65px;
         }
-
         .archive-title {
             font-weight: 500;
             color: #1e293b;
             text-decoration: none;
-            font-size: 0.9rem;
+            cursor: pointer;
             flex: 1;
         }
-
         .archive-title:hover {
             color: #3b82f6;
-            text-decoration: underline;
         }
 
-        /* 页脚 */
+        /* 项目卡片 */
+        .projects-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .project-card {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            border: 1px solid #eef2ff;
+            transition: all 0.2s;
+        }
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.6rem 0;
+        }
+        .project-tech span {
+            background: #eef2ff;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        .project-link {
+            display: inline-block;
+            margin-top: 0.6rem;
+            color: #3b82f6;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* 留言板 */
+        .message-form {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #eef2ff;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: #fefefe;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .submit-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .messages-list {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border: 1px solid #eef2ff;
+        }
+        .message-item {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f2f5;
+        }
+        .message-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #2563eb;
+        }
+        .message-text {
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            color: #334155;
+        }
+
+        /* 文章详情页 */
+        .post-detail {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            border: 1px solid #eef2ff;
+        }
+        .detail-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+        .detail-meta {
+            color: #6c7a91;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eef2ff;
+        }
+        .detail-content {
+            line-height: 1.7;
+            color: #1e293b;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
         .footer {
             text-align: center;
             margin-top: 3rem;
@@ -341,376 +403,317 @@
             color: #6c7a91;
         }
 
-        /* 隐藏panel切换 */
-        .panel {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .panel.active-panel {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
+        @media (max-width: 500px) {
+            .nav-btn {
+                font-size: 0.75rem;
+                padding: 0.5rem 0;
             }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* 响应式细节 */
-        @media (max-width: 480px) {
-            .container {
-                padding: 1rem 1rem 2rem;
-            }
-
-            .post-title {
-                font-size: 1.2rem;
-            }
-
-            .hero h1 {
-                font-size: 1.6rem;
-            }
-
-            .tab-btn {
-                font-size: 0.8rem;
-            }
-
-            .tab-btn i {
-                margin-right: 4px;
+            .detail-title {
+                font-size: 1.4rem;
             }
         }
     </style>
 </head>
-
 <body>
-    <div class="container">
-        <!-- 头部信息 -->
-        <div class="hero">
-            <div class="avatar">
-                <i class="fas fa-feather-alt"></i>
-            </div>
-            <h1>林墨轩</h1>
-            <div class="bio">前端开发者 | 技术创作者 | 记录思考与灵感</div>
-            <div class="social-links">
-                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                <a href="#" aria-label="掘金"><i class="fab fa-js"></i></a>
-                <a href="#" aria-label="邮箱"><i class="fas fa-envelope"></i></a>
-            </div>
-        </div>
-
-        <!-- 选项卡导航 -->
-        <div class="nav-tabs">
-            <button class="tab-btn active" data-tab="posts"><i class="fas fa-pen-fancy"></i> 最新文章</button>
-            <button class="tab-btn" data-tab="about"><i class="fas fa-user-astronaut"></i> 关于我</button>
-            <button class="tab-btn" data-tab="archive"><i class="fas fa-archive"></i> 归档</button>
-        </div>
-
-        <!-- 面板1: 文章列表 -->
-        <div id="postsPanel" class="panel active-panel">
-            <div class="posts-grid" id="postsContainer">
-                <!-- 动态js渲染文章，保留静态降级，但直接js填充更灵活 -->
-            </div>
-        </div>
-
-        <!-- 面板2: 关于我 -->
-        <div id="aboutPanel" class="panel">
-            <div class="about-content">
-                <h3><i class="fas fa-code"></i> 关于我</h3>
-                <p>👋 你好，我是林墨轩，一名热爱设计和技术的前端工程师。拥有4年互联网行业经验，喜欢探索优雅的交互与极致的用户体验。目前自由职业，热衷于开源与知识分享。</p>
-                <p>🎯 我相信好的代码不仅仅是逻辑的堆砌，更是思想的延伸。这个博客记录我在前端工程化、CSS艺术、跨端技术以及日常阅读中的思考。</p>
-                <div class="skill-tags">
-                    <span>React / Vue</span>
-                    <span>TypeScript</span>
-                    <span>TailwindCSS</span>
-                    <span>Node.js</span>
-                    <span>Web性能</span>
-                    <span>设计思维</span>
-                </div>
-                <div class="quote">
-                    <i class="fas fa-quote-left" style="margin-right: 6px; opacity: 0.6;"></i> 保持好奇，终身学习。把复杂的世界用简洁的方式呈现。
-                </div>
-                <p style="margin-top: 1.2rem;">📬 联系我: mozi@example.com | 期待与志同道合的你交流。</p>
-            </div>
-        </div>
-
-        <!-- 面板3: 归档 -->
-        <div id="archivePanel" class="panel">
-            <div class="archive-list" id="archiveContainer">
-                <!-- 动态渲染归档 -->
-            </div>
-        </div>
-
-        <div class="footer">
-            <span>© 2025 墨言小筑 · 随想录</span><br>
-            <span style="font-size: 0.7rem;">用热爱写就每一行代码</span>
+<div class="container">
+    <div class="hero">
+        <div class="avatar"><i class="fas fa-code"></i></div>
+        <h1>卢金华</h1>
+        <div class="bio">全栈开发者 · 独立创作者 | 用代码构建想象</div>
+        <div class="social-links">
+            <a href="#" id="socialGithub"><i class="fab fa-github"></i></a>
+            <a href="#" id="socialTwitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" id="socialJuejin"><i class="fab fa-js"></i></a>
+            <a href="#" id="socialMail"><i class="fas fa-envelope"></i></a>
         </div>
     </div>
 
-    <script>
-        // ---------- 模拟博客数据 ----------
-        const postsData = [
-            {
-                id: 1,
-                title: "探索CSS容器查询：下一代响应式设计",
-                excerpt: "容器查询让我们能够根据父容器的大小来调整样式，告别了过去只能依赖视口的限制。本文将深入解析其用法与实战场景...",
-                date: "2025-02-18",
-                category: "CSS进化",
-                year: 2025,
-                month: "02"
-            },
-            {
-                id: 2,
-                title: "从0搭建个人组件库：Vue3 + Vite 最佳实践",
-                excerpt: "组件库不仅仅是代码的集合，更是设计规范的落地。一步步教你搭建可维护、高可用的个人UI库，并发布npm...",
-                date: "2025-01-28",
-                category: "前端工程化",
-                year: 2025,
-                month: "01"
-            },
-            {
-                id: 3,
-                title: "前端性能优化实战：LCP 从2.5s到0.9s",
-                excerpt: "通过图片懒加载、字体预加载、关键CSS内联等手段，让页面核心指标大幅提升，分享真实项目中的优化策略与工具链...",
-                date: "2024-12-10",
-                category: "性能优化",
-                year: 2024,
-                month: "12"
-            },
-            {
-                id: 4,
-                title: "TypeScript 泛型高级技巧: 让类型更聪明",
-                excerpt: "泛型约束、条件类型、映射类型…… 掌握这些高级模式，写出更安全的代码库。附带实用案例和练习...",
-                date: "2024-11-05",
-                category: "TypeScript",
-                year: 2024,
-                month: "11"
-            },
-            {
-                id: 5,
-                title: "2025 设计系统风向：原子化与变量驱动",
-                excerpt: "设计系统不止是组件库，更是协作语言。探讨现代CSS变量、设计令牌以及团队协作的新趋势...",
-                date: "2024-10-20",
-                category: "设计系统",
-                year: 2024,
-                month: "10"
-            },
-            {
-                id: 6,
-                title: "从零开始写一个极简的静态博客生成器",
-                excerpt: "基于Node.js和Markdown，打造属于你自己的博客引擎，深入理解编译原理和模版渲染...",
-                date: "2024-09-12",
-                category: "Node.js",
-                year: 2024,
-                month: "09"
-            }
-        ];
+    <!-- 导航栏 -->
+    <div class="nav-tabs" id="navBar">
+        <button class="nav-btn" data-page="posts"><i class="fas fa-pen-fancy"></i> 文章</button>
+        <button class="nav-btn" data-page="about"><i class="fas fa-user"></i> 关于</button>
+        <button class="nav-btn" data-page="archive"><i class="fas fa-archive"></i> 归档</button>
+        <button class="nav-btn" data-page="projects"><i class="fas fa-laptop-code"></i> 项目</button>
+        <button class="nav-btn" data-page="guestbook"><i class="fas fa-comments"></i> 留言</button>
+    </div>
 
-        // 辅助方法：格式化日期 YYYY-MM-DD -> "MM月DD日"
-        function formatDate(dateStr) {
-            const date = new Date(dateStr);
-            const month = date.getMonth() + 1;
-            const day = date.getDate();
-            return `${month}月${day}日`;
-        }
+    <!-- 页面容器 -->
+    <div id="postsPage" class="page">
+        <div class="posts-grid" id="postsContainer"></div>
+    </div>
+    <div id="aboutPage" class="page">
+        <div class="about-content">
+            <h3><i class="fas fa-user-astronaut"></i> 关于卢金华</h3>
+            <p>👋 你好，我是卢金华，一位热爱创造的前端工程师。拥有5年全栈开发经验，喜欢将复杂逻辑封装成优雅的界面。目前专注于Web3与交互艺术，乐于分享技术思考。</p>
+            <p>🎯 我相信技术是工具，创意才是灵魂。这个博客记录我在前端工程化、跨端技术、AI应用中的实践与感悟。</p>
+            <div class="skill-tags">
+                <span>React/Vue</span><span>TypeScript</span><span>Node.js</span><span>Tailwind</span><span>Three.js</span><span>Python</span>
+            </div>
+            <div class="quote"><i class="fas fa-quote-left" style="margin-right:6px;"></i> 保持好奇，持续迭代，让代码更有温度。</div>
+            <p>📬 联系: jinhualu@example.com  |  欢迎交流碰撞灵感。</p>
+        </div>
+    </div>
+    <div id="archivePage" class="page">
+        <div class="archive-list" id="archiveContainer"></div>
+    </div>
+    <div id="projectsPage" class="page">
+        <div class="projects-grid" id="projectsContainer"></div>
+    </div>
+    <div id="guestbookPage" class="page">
+        <div class="message-form">
+            <h4 style="margin-bottom:1rem;"><i class="fas fa-pen"></i> 留下足迹</h4>
+            <div class="form-group"><input type="text" id="msgName" placeholder="你的名字" value=""></div>
+            <div class="form-group"><textarea id="msgText" placeholder="说点什么..."></textarea></div>
+            <button class="submit-btn" id="submitMsg"><i class="fas fa-paper-plane"></i> 发送留言</button>
+        </div>
+        <div class="messages-list" id="messagesList">
+            <div class="message-item"><div class="message-name">阿轩</div><div class="message-text">金华大佬的博客好酷！期待更多干货~</div></div>
+            <div class="message-item"><div class="message-name">Coding小张</div><div class="message-text">项目页面那个AI助手很有意思，赞！</div></div>
+        </div>
+    </div>
+    <div id="postDetailPage" class="page" style="display:none;">
+        <!-- 动态渲染文章详情 -->
+    </div>
 
-        // 渲染文章卡片到 postsContainer
-        function renderPosts() {
-            const container = document.getElementById('postsContainer');
-            if (!container) return;
-            let html = '';
-            postsData.forEach(post => {
-                // 分类颜色风格可以略做简单icon处理
-                html += `
+    <div class="footer">
+        <span>© 2025 卢金华 · 灵感与代码</span>
+    </div>
+</div>
+
+<script>
+    // ---------- 博客数据 (扩展详细内容) ----------
+    const postsData = [
+        { id:1, title:"CSS容器查询实战指南", excerpt:"容器查询让组件级响应式成为可能，本文带你从零开始掌握。", date:"2025-02-18", category:"CSS", year:2025, month:"02",
+          content:"<p>容器查询是CSS近年最重磅的特性之一。它允许我们根据父容器的大小来定义样式，而不是依赖视口。本文将通过一个卡片组件的实例，展示如何使用 @container 以及容器尺寸单位。</p><p>首先，需要为容器定义 container-type。然后就可以在内部使用容器查询了。配合 grid 和 flex，能够构建出自适应的组件库，而无需媒体查询的复杂嵌套。</p><p>未来，这种模式将彻底改变组件化开发的方式，让每个组件真正独立可移植。</p>" },
+        { id:2, title:"Vue3 + Vite 组件库搭建", excerpt:"从零搭建个人组件库并发布npm，完整工程化实践。", date:"2025-01-28", category:"工程化", year:2025, month:"01",
+          content:"<p>本文将记录如何使用 Vite 构建 Vue3 组件库，支持按需引入，并发布到 npm。涉及配置别名、打包配置、样式处理以及文档示例。</p><p>通过 dts 插件生成类型声明，让组件库具备良好的 TypeScript 支持。最终实现一个可维护、高可用的个人组件库。</p>" },
+        { id:3, title:"前端性能优化：LCP 从2.5s到0.9s", excerpt:"真实项目优化案例，图片懒加载、字体预加载等策略分享。", date:"2024-12-10", category:"性能", year:2024, month:"12",
+          content:"<p>在一次电商项目中，我们通过分析LCP瓶颈，采用了图片懒加载、关键CSS内联、字体异步加载、以及预连接等手段，成功将LCP从2.5s降低到0.9s。</p><p>本文详细记录了优化步骤和工具链（Lighthouse, Web Vitals），并提供了可复用的优化清单。</p>" },
+        { id:4, title:"TypeScript 泛型高级技巧", excerpt:"条件类型、映射类型、类型守卫，写出更安全的代码。", date:"2024-11-05", category:"TS", year:2024, month:"11",
+          content:"<p>泛型是TypeScript的灵魂。本文深入讲解泛型约束、条件类型（infer）、映射类型以及模板字面量类型。</p><p>通过实际工具类型（如DeepReadonly、PickByType）的编写，让类型系统成为项目的强大保障。</p>" },
+        { id:5, title:"设计系统：原子化与CSS变量", excerpt:"设计令牌、原子类、动态主题，构建可扩展的设计体系。", date:"2024-10-20", category:"设计", year:2024, month:"10",
+          content:"<p>设计系统不止是组件库，更是团队协作语言。本文探讨如何利用CSS变量构建设计令牌，结合原子化CSS（如Tailwind）实现高效的主题切换和开发体验。</p><p>分享从设计稿到代码落地的完整流程。</p>" }
+    ];
+
+    // 项目数据
+    const projectsData = [
+        { id:1, name:"AI 灵感助手", desc:"基于GPT API的智能写作辅助工具，支持多语言润色。", tech:["React","Node","OpenAI"], link:"https://github.com" },
+        { id:2, name:"极简博客生成器", desc:"用Node.js和Markdown构建的静态站点生成器，支持自定义主题。", tech:["Node","EJS","Markdown"], link:"#" },
+        { id:3, name:"可视化数据大屏", desc:"企业级数据看板，ECharts + Vue3，实时数据展示。", tech:["Vue3","ECharts","WebSocket"], link:"#" },
+        { id:4, name:"移动端组件库", desc:"轻量级Vue3移动端UI库，适配多端。", tech:["Vue3","Vite","SCSS"], link:"#" }
+    ];
+
+    // 留言存储（模拟本地存储）
+    let messages = [
+        { name:"阿轩", text:"金华大佬的博客好酷！期待更多干货~" },
+        { name:"Coding小张", text:"项目页面那个AI助手很有意思，赞！" }
+    ];
+
+    // 辅助函数
+    function formatDate(dateStr) { return new Date(dateStr).toLocaleDateString('zh-CN', { month:'numeric', day:'numeric' }); }
+
+    // 渲染文章列表
+    function renderPosts() {
+        const container = document.getElementById('postsContainer');
+        if(!container) return;
+        let html = '';
+        postsData.forEach(p => {
+            html += `
                 <div class="post-card">
-                    <div class="post-category">${escapeHtml(post.category)}</div>
-                    <div class="post-title">${escapeHtml(post.title)}</div>
-                    <div class="post-meta">
-                        <span><i class="far fa-calendar-alt"></i> ${formatDate(post.date)} · ${post.year}</span>
-                        <span><i class="far fa-clock"></i> 约 6 分钟</span>
-                    </div>
-                    <div class="post-excerpt">${escapeHtml(post.excerpt)}</div>
-                    <a href="#" class="read-more" data-id="${post.id}">阅读全文 <i class="fas fa-arrow-right"></i></a>
+                    <div class="post-category">${escapeHtml(p.category)}</div>
+                    <div class="post-title">${escapeHtml(p.title)}</div>
+                    <div class="post-meta"><span><i class="far fa-calendar-alt"></i> ${formatDate(p.date)} · ${p.year}</span><span><i class="fas fa-eye"></i> ${Math.floor(Math.random()*200)+30} 阅读</span></div>
+                    <div class="post-excerpt">${escapeHtml(p.excerpt)}</div>
+                    <a class="read-more" data-id="${p.id}">阅读全文 <i class="fas fa-arrow-right"></i></a>
                 </div>
             `;
+        });
+        container.innerHTML = html;
+        document.querySelectorAll('.read-more').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.getAttribute('data-id'));
+                showPostDetail(id);
             });
-            container.innerHTML = html;
+        });
+    }
 
-            // 为所有阅读全文按钮添加简单alert提示（模拟详情跳转）
-            document.querySelectorAll('.read-more').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const id = btn.getAttribute('data-id');
-                    const post = postsData.find(p => p.id == id);
-                    if (post) {
-                        alert(`《${post.title}》\n\n完整文章内容正在撰写中……\n欢迎持续关注博客更新！\n\n摘要：${post.excerpt}`);
-                    } else {
-                        alert('文章预览敬请期待~');
-                    }
-                });
+    // 渲染归档
+    function renderArchive() {
+        const container = document.getElementById('archiveContainer');
+        if(!container) return;
+        const grouped = {};
+        postsData.forEach(p => { if(!grouped[p.year]) grouped[p.year]=[]; grouped[p.year].push(p); });
+        let html = '';
+        Object.keys(grouped).sort((a,b)=>b-a).forEach(year => {
+            html += `<div class="archive-year"><i class="far fa-calendar-alt"></i> ${year}年</div>`;
+            grouped[year].forEach(p => {
+                html += `<div class="archive-item"><div class="archive-date">${formatDate(p.date)}</div><a class="archive-title" data-id="${p.id}">${escapeHtml(p.title)}</a><span style="font-size:0.7rem;">[${escapeHtml(p.category)}]</span></div>`;
             });
-        }
+        });
+        container.innerHTML = html;
+        document.querySelectorAll('.archive-title').forEach(link => {
+            link.addEventListener('click', () => showPostDetail(parseInt(link.getAttribute('data-id'))));
+        });
+    }
 
-        // 简单的防XSS辅助
-        function escapeHtml(str) {
-            if (!str) return '';
-            return str.replace(/[&<>]/g, function (m) {
-                if (m === '&') return '&amp;';
-                if (m === '<') return '&lt;';
-                if (m === '>') return '&gt;';
-                return m;
-            }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function (c) {
-                return c;
-            });
-        }
+    // 渲染项目
+    function renderProjects() {
+        const container = document.getElementById('projectsContainer');
+        if(!container) return;
+        let html = '';
+        projectsData.forEach(p => {
+            html += `<div class="project-card"><div class="project-title">${escapeHtml(p.name)}</div><div class="project-desc">${escapeHtml(p.desc)}</div><div class="project-tech">${p.tech.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div><a href="${p.link}" target="_blank" class="project-link">查看详情 →</a></div>`;
+        });
+        container.innerHTML = html;
+    }
 
-        // 渲染归档面板: 按年份分组，同年份内按日期倒序（由近及远）
-        function renderArchive() {
-            const archiveContainer = document.getElementById('archiveContainer');
-            if (!archiveContainer) return;
+    // 留言渲染
+    function renderMessages() {
+        const container = document.getElementById('messagesList');
+        if(!container) return;
+        let html = '';
+        messages.slice().reverse().forEach(m => {
+            html += `<div class="message-item"><div class="message-name">${escapeHtml(m.name)}</div><div class="message-text">${escapeHtml(m.text)}</div></div>`;
+        });
+        container.innerHTML = html;
+    }
 
-            // 深拷贝排序：按日期最新优先
-            const sorted = [...postsData].sort((a, b) => new Date(b.date) - new Date(a.date));
-            const grouped = {};
-            sorted.forEach(post => {
-                const year = post.year;
-                if (!grouped[year]) grouped[year] = [];
-                grouped[year].push(post);
-            });
+    // 文章详情页展示
+    function showPostDetail(id) {
+        const post = postsData.find(p => p.id === id);
+        if(!post) return;
+        const detailPage = document.getElementById('postDetailPage');
+        detailPage.innerHTML = `
+            <div class="post-detail">
+                <div class="detail-title">${escapeHtml(post.title)}</div>
+                <div class="detail-meta"><i class="far fa-calendar-alt"></i> ${post.date}  ·  ${post.category}  ·  ❤️ 阅读全文</div>
+                <div class="detail-content">${post.content}</div>
+                <a class="back-link" id="backToPosts"><i class="fas fa-arrow-left"></i> 返回文章列表</a>
+            </div>
+        `;
+        // 隐藏其他页面，显示详情页
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        detailPage.classList.add('active-page');
+        document.getElementById('backToPosts').addEventListener('click', (e) => {
+            e.preventDefault();
+            navigateTo('posts');
+            renderPosts(); // 刷新列表确保事件绑定
+        });
+        // 更新URL hash
+        window.location.hash = `#/post/${id}`;
+    }
 
-            let archiveHtml = '';
-            // 按年份倒序显示（2025 -> 2024 ...）
-            const years = Object.keys(grouped).sort((a, b) => b - a);
-            for (let year of years) {
-                archiveHtml += `<div class="archive-year"><i class="far fa-calendar-alt"></i> ${year}年</div>`;
-                const postsOfYear = grouped[year];
-                postsOfYear.forEach(post => {
-                    // 展示日期 MM-DD
-                    const dateObj = new Date(post.date);
-                    const monthDay = `${dateObj.getMonth() + 1}/${dateObj.getDate()}`;
-                    archiveHtml += `
-                    <div class="archive-item">
-                        <div class="archive-date">${monthDay}</div>
-                        <a href="#" class="archive-title" data-id="${post.id}">${escapeHtml(post.title)}</a>
-                        <span style="font-size:0.7rem; color:#8b9ab0;">[${escapeHtml(post.category)}]</span>
-                    </div>
-                `;
-                });
+    // 路由导航
+    function navigateTo(pageName, replaceHash=true) {
+        // 隐藏所有页面
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        const targetPage = document.getElementById(`${pageName}Page`);
+        if(targetPage) targetPage.classList.add('active-page');
+        // 更新导航按钮激活样式
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            if(btn.getAttribute('data-page') === pageName) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        if(replaceHash) window.location.hash = `#/${pageName}`;
+        // 每次切换时重新渲染必要内容（保持数据最新）
+        if(pageName === 'posts') renderPosts();
+        if(pageName === 'archive') renderArchive();
+        if(pageName === 'projects') renderProjects();
+        if(pageName === 'guestbook') renderMessages();
+        // 滚动到顶部
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 处理哈希路由
+    function handleHash() {
+        let hash = window.location.hash.slice(1);
+        if(!hash || hash === '/') hash = '/posts';
+        if(hash.startsWith('/post/')) {
+            const id = parseInt(hash.split('/')[2]);
+            if(!isNaN(id) && postsData.find(p=>p.id===id)) {
+                showPostDetail(id);
+                // 高亮导航移除所有active，因为详情页不属于导航栏
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                return;
+            } else {
+                navigateTo('posts');
             }
-            archiveContainer.innerHTML = archiveHtml;
+        } else if(hash === '/about') navigateTo('about');
+        else if(hash === '/archive') navigateTo('archive');
+        else if(hash === '/projects') navigateTo('projects');
+        else if(hash === '/guestbook') navigateTo('guestbook');
+        else navigateTo('posts');
+    }
 
-            // 绑定归档标题点击事件
-            document.querySelectorAll('.archive-title').forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const id = link.getAttribute('data-id');
-                    const post = postsData.find(p => p.id == id);
-                    if (post) {
-                        alert(`📄 文章：《${post.title}》\n📅 日期：${post.date}\n🏷️ 分类：${post.category}\n\n全文将在后续版本开放，感谢你的关注！`);
-                    } else {
-                        alert('文章详情建设中');
-                    }
-                });
+    // 初始化留言提交
+    function initGuestbook() {
+        const submitBtn = document.getElementById('submitMsg');
+        if(submitBtn) {
+            submitBtn.addEventListener('click', () => {
+                const name = document.getElementById('msgName').value.trim();
+                const text = document.getElementById('msgText').value.trim();
+                if(!name || !text) { alert('请填写昵称和留言内容'); return; }
+                messages.push({ name, text });
+                renderMessages();
+                document.getElementById('msgName').value = '';
+                document.getElementById('msgText').value = '';
+                alert('留言已发布 (模拟存储)');
             });
         }
+    }
 
-        // 选项卡切换逻辑
-        function initTabs() {
-            const tabs = document.querySelectorAll('.tab-btn');
-            const panels = {
-                posts: document.getElementById('postsPanel'),
-                about: document.getElementById('aboutPanel'),
-                archive: document.getElementById('archivePanel')
-            };
-
-            function switchTab(tabId) {
-                // 移除所有active类
-                Object.values(panels).forEach(panel => {
-                    if (panel) panel.classList.remove('active-panel');
-                });
-                tabs.forEach(btn => btn.classList.remove('active'));
-                // 激活对应panel
-                if (tabId === 'posts' && panels.posts) panels.posts.classList.add('active-panel');
-                if (tabId === 'about' && panels.about) panels.about.classList.add('active-panel');
-                if (tabId === 'archive' && panels.archive) panels.archive.classList.add('active-panel');
-                // 激活按钮样式
-                const activeBtn = Array.from(tabs).find(btn => btn.getAttribute('data-tab') === tabId);
-                if (activeBtn) activeBtn.classList.add('active');
-            }
-
-            tabs.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const tabId = btn.getAttribute('data-tab');
-                    if (tabId) switchTab(tabId);
-                    // 可选：归档数据若尚未动态渲染但已存在renderArchive在页面初始化调用了，无需重复
-                    // 若archive panel 初次点击时想确保重新渲染，但已在页面加载渲染好了
-                });
+    // 社交链接提醒
+    function initSocial() {
+        const links = document.querySelectorAll('.social-links a');
+        links.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('🔗 社交平台账号建设中，欢迎通过邮件联系~');
             });
-            // 确保首次激活posts
-            switchTab('posts');
-        }
+        });
+    }
 
-        // 额外增加一个简单的文章阅读量计数模拟（装饰效果）- 在meta上动态生成随机阅读量让页面生动
-        function addRandomReadCounts() {
-            // 因为卡片是renderPosts时生成的，在render后修改meta部分增加阅读量
-            const postCards = document.querySelectorAll('.post-card');
-            if (postCards.length) {
-                postCards.forEach((card, idx) => {
-                    const metaSpan = card.querySelector('.post-meta');
-                    if (metaSpan && !metaSpan.querySelector('.read-count')) {
-                        const randomRead = Math.floor(Math.random() * 300) + 20;
-                        const readSpan = document.createElement('span');
-                        readSpan.className = 'read-count';
-                        readSpan.innerHTML = `<i class="fas fa-eye"></i> ${randomRead} 阅读`;
-                        readSpan.style.marginLeft = '8px';
-                        metaSpan.appendChild(readSpan);
-                    }
-                });
-            }
-        }
+    // 技能标签点击
+    function initSkills() {
+        document.querySelectorAll('.skill-tags span').forEach(tag => {
+            tag.addEventListener('click', () => alert(`✨ 我也在钻研 ${tag.innerText}，欢迎交流！`));
+        });
+    }
 
-        // 为关于面板增添一点动态打字效果？简单点缀 (无需太重)
-        function decorateAbout() {
-            // 可留空, 已经足够
-        }
-
-        // 主动触发一次渲染以及增加额外动效
-        function init() {
-            renderPosts();        // 生成文章卡片
-            renderArchive();      // 生成归档列表
-            initTabs();           // 选项卡交互
-            // 文章卡片添加阅读量装饰
-            setTimeout(() => {
-                addRandomReadCounts();
-            }, 20);
-            // 在关于面板上增加一个小彩蛋点击技能标签弹出提示（轻交互）
-            const skillTags = document.querySelectorAll('.skill-tags span');
-            if (skillTags.length) {
-                skillTags.forEach(tag => {
-                    tag.addEventListener('click', () => {
-                        alert(`✨ 我也正在深入钻研 ${tag.innerText} 相关技术，欢迎交流～`);
-                    });
-                });
-            }
-            // 社交链接模拟提示（只是h5展示）
-            const socialIcons = document.querySelectorAll('.social-links a');
-            socialIcons.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    alert('感谢关注，目前仅作展示。可前往GitHub或邮箱联系作者 💌');
-                });
+    // 初始化导航按钮事件
+    function initNavEvents() {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const page = btn.getAttribute('data-page');
+                navigateTo(page);
             });
-        }
+        });
+    }
 
-        // 执行初始化
-        init();
-    </script>
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // 启动
+    function init() {
+        renderPosts();
+        renderArchive();
+        renderProjects();
+        renderMessages();
+        initGuestbook();
+        initSocial();
+        initSkills();
+        initNavEvents();
+        window.addEventListener('hashchange', handleHash);
+        handleHash(); // 根据当前hash加载页面
+    }
+    init();
+</script>
 </body>
-
 </html>
